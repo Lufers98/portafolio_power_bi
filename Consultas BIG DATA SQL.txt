@@ -1,0 +1,34 @@
+// Consulta sobre caracteristicas sexo, nivel_educativo e ingreso_mensual_promedio
+SELECT 
+    Caracteristicas.sexo, 
+    Educacion.nivel_educativo, 
+    AVG(Ingresos.ingreso_mensual) AS ingreso_mensual_promedio
+FROM `trabajo-parcial-439805.Caracteristicas.df_2` AS Caracteristicas
+JOIN `trabajo-parcial-439805.Educacion.df_3` AS Educacion ON Caracteristicas.id_individuo = Educacion.id_individuo
+JOIN `trabajo-parcial-439805.ingresos.df_5` AS ingresos ON Caracteristicas.id_individuo = ingresos.id_individuo
+GROUP BY 
+    Caracteristicas.sexo, 
+    Educacion.nivel_educativo
+ORDER BY 
+    Caracteristicas.sexo, 
+    ingreso_mensual_promedio DESC;
+
+
+// Consulta sobre caracteristicas sexo, region e ingreso_mensual_promedio
+
+SELECT 
+    df2.sexo,
+    df2.region,
+    AVG(df5.ingreso_mensual) AS ingreso_mensual_promedio
+FROM 
+    `trabajo-parcial-439805.Caracteristicas.df_2` AS df2
+JOIN 
+    `trabajo-parcial-439805.ingresos.df_5` AS df5
+ON 
+    df2.id_individuo = df5.id_individuo
+GROUP BY 
+    df2.sexo, 
+    df2.region
+ORDER BY 
+    df2.sexo, 
+    df2.region;
